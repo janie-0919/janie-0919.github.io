@@ -193,6 +193,7 @@ main:focus {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+  text-transform: none;
 }
 
 .skip {

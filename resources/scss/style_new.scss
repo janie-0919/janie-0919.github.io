@@ -85,7 +85,7 @@ main:focus { outline: none; }
 [data-theme="violet"] { background: var(--violet); color: var(--white); :focus-visible { outline-color: var(--white); } ::selection { background: var(--white); color: var(--violet); } }
 
 .wrap { width: min(100% - var(--gutter) * 2, var(--wrap)); margin-inline: auto; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; text-transform: none; } // 접근 가능한 이름은 원문 대소문자 유지
 .skip {
   position: fixed; top: 8px; left: 8px; z-index: 40;
   padding: 8px 16px; background: var(--ink); color: var(--white);
