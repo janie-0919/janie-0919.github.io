@@ -1,4 +1,4 @@
-/* index_new.html 전용 스크립트: 이미지 뷰어, 사이트 미리보기 */
+/* index_new.html 전용 스크립트: 이미지 뷰어, 사이트 미리보기, 작업 이력, 메뉴, 스크롤 상태 */
 (() => {
     const open = (dialog) => {
         dialog.showModal();
@@ -172,4 +172,54 @@
     allToggle.hidden = false;
     new ResizeObserver(() => { updateButtons(); syncAllToggle(); }).observe(document.querySelector('.all-log__body'));
     document.fonts.ready.then(updateButtons);
+
+    /* ── 모바일 메뉴 ── */
+    const menu = document.getElementById('menu');
+    document.querySelector('.header__menu').addEventListener('click', () => open(menu));
+    /* 링크를 누르면 닫고 해당 섹션으로 이동 */
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+        menu.close();
+        document.documentElement.classList.remove('is-locked');
+    }));
+    matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches && menu.open) menu.close(); });
+
+    /* ── 헤더 배경색 · 현재 섹션 · 현재 연도 ── */
+    const header = document.querySelector('.header');
+    const themed = [...document.querySelectorAll('section[data-theme], footer[data-theme]')];
+    const sections = ['about', 'projects', 'labs', 'career', 'contact'].map((id) => document.getElementById(id));
+    const years = [...document.querySelectorAll('.log-year')];
+    const yearNav = document.querySelector('.all-log__bar nav');
+    const mark = (selector, id) => document.querySelectorAll(selector).forEach((a) => {
+        if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+    });
+    const last = (list, line) => list.filter((el) => el.getBoundingClientRect().top <= line).pop();
+
+    let ticking = false;
+    function onScroll() {
+        ticking = false;
+        const under = last(themed, header.offsetHeight * 0.8);
+        header.dataset.theme = under ? under.dataset.theme : 'blush';
+        header.classList.toggle('is-top', window.scrollY < 8);
+        const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+        const current = atEnd ? sections[sections.length - 1] : last(sections, window.innerHeight * 0.4);
+        mark('.header__nav a, .menu a', current ? current.id : '');
+        const year = last(years, window.innerHeight * 0.4);
+        mark('.all-log__bar a', year ? year.id : '');
+        /* 좁은 화면에서 현재 연도가 가려지지 않게 가로 위치만 맞춘다 */
+        const active = yearNav.querySelector('[aria-current]');
+        if (active) yearNav.scrollLeft = active.offsetLeft - (yearNav.clientWidth - active.offsetWidth) / 2;
+    }
+    const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    onScroll();
+
+    /* ── 화면에 들어올 때 한 번만 재생 (내용은 처음부터 보이는 상태) ── */
+    const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        reveal.unobserve(entry.target);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => reveal.observe(el));
 })();
