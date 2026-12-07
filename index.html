@@ -63,9 +63,9 @@
         <a class="link" href="#projects">작업 보기 <span aria-hidden="true">→</span></a>
       </div>
       <dl class="figures">
-        <div><dt>Years of Experience</dt><dd>7<i>+</i></dd></div>
-        <div><dt>Projects Published</dt><dd>60<i>+</i></dd></div>
-        <div><dt>Max contribution</dt><dd>100<i>%</i></dd></div>
+        <div><dt>Year of Experience</dt><dd>8<i>th</i></dd></div>
+        <div><dt>Projects</dt><dd>60<i>+</i></dd></div>
+        <div><dt>100% Contribution Projects</dt><dd>50<i>+</i></dd></div>
       </dl>
       <dl class="toolbox">
         <div><dt>Markup &amp; Style</dt><dd>HTML5 / CSS · SCSS</dd></div>
@@ -202,7 +202,7 @@
         <li class="lab lab--1">
           <a class="lab__media" href="https://cheri-paw.vercel.app/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="img/thumb/career/cheri-paw/cheripaw-1600.webp" width="1200" height="630" alt="" decoding="async" loading="lazy"></a>
           <h3 class="lab__title">Chéri Paw<span>반려동물 용품 쇼핑몰</span></h3>
-          <p class="lab__meta">2026.10 — 2026.12<span>서비스 기획 · UI 설계 · 배포</span></p>
+          <p class="lab__meta">2026.10 — 2026.12<span>서비스 기획 · UI 설계 · 결제 연동</span></p>
           <p class="lab__desc">상품 조회부터 장바구니, 결제, 주문·교환/반품까지 이어지는 쇼핑몰 화면과 상품·주문·쿠폰·공지를 관리하는 관리자 페이지를 하나의 Next.js 앱으로 만든 개인 프로젝트이다. 서비스 기획과 사용자 흐름 설계를 맡았고, 소셜 로그인(Google·Kakao), 토스페이먼츠 결제 연동, 관리자 권한 분리를 구현했다. 구현에는 Claude를 활용했으며, 결과를 직접 검증하며 문제를 찾고 개선 방향을 결정해 Vercel에 배포했다.</p>
           <p class="lab__stack">Next.js · TypeScript · SCSS Modules · Zustand · Supabase · Cloudflare R2 · Toss Payments · Vercel</p>
           <div class="actions"><a class="link" href="https://cheri-paw.vercel.app/" target="_blank" rel="noreferrer">사이트 방문<span class="sr-only"> (Chéri Paw, 새 창)</span> <span aria-hidden="true">↗</span></a></div>
@@ -210,7 +210,7 @@
         <li class="lab lab--2">
           <a class="lab__media" href="https://real-estate-tracker-nine.vercel.app" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="img/thumb/career/real-estate-tracker/og-1120.webp" width="1120" height="588" alt="" decoding="async" loading="lazy"></a>
           <h3 class="lab__title">부동산 트래커<span>실거래가 모니터링 플랫폼</span></h3>
-          <p class="lab__meta">2026.03<span>공공 API · 기술적 문제 해결</span></p>
+          <p class="lab__meta">2026.03<span>공공 API 활용 · DB 적재</span></p>
           <p class="lab__desc">국토교통부 실거래 공공 API를 기반으로 서울 아파트 매매·전월세 데이터를 조회·분석하는 웹 애플리케이션을 설계하고, Claude를 활용해 개발했다. 초기에는 화면 요청 시 공공 API를 호출하는 구조여서 응답 지연과 호출 한도(429) 문제가 있었다. 대시보드 요청을 7개에서 1개로 통합하고 캐시를 적용했으며, 이후 수집기가 데이터를 Supabase에 미리 적재하고 사용자 요청은 DB에서 처리하는 구조로 전환했다. 이를 통해 사용자 조회가 공공 API의 속도와 호출 한도에 직접 영향받지 않게 했다.</p>
           <p class="lab__stack">React · TypeScript · Vite · Express · Supabase · SCSS</p>
           <div class="actions"><a class="link" href="https://real-estate-tracker-nine.vercel.app" target="_blank" rel="noreferrer">사이트 방문<span class="sr-only"> (부동산 트래커, 새 창)</span> <span aria-hidden="true">↗</span></a></div>
@@ -218,17 +218,17 @@
         <li class="lab lab--3">
           <a class="lab__media" href="https://github.com/janie-0919/focus-flow-inspector" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="img/thumb/career/ffi/focus-flow-inspector-1120.webp" width="1120" height="747" alt="" decoding="async" loading="lazy"></a>
           <h3 class="lab__title">Focus Flow Inspector<span>키보드 접근성 자동 검사 도구</span></h3>
-          <p class="lab__meta">2026.03<span>접근성 검증 자동화 · AI 활용</span></p>
+          <p class="lab__meta">2026.03<span>Playwright 접근성 자동 검사</span></p>
           <p class="lab__desc">일일이 Tab 키를 눌러 확인하던 키보드 접근성 검사를 자동화하기 위해 Playwright 기반 검사 도구를 만들었다. 검사 항목과 구조를 설계하고 Claude를 활용해 구현했으며, 실제 사이트에 적용하며 디버깅했다. 특히 ARIA 속성 없는 팝업, 모달 포커스 트랩, 스크롤해야 나타나는 콘텐츠처럼 실서비스에서 만나는 예외 상황을 보완했다. 결과는 포커스 이동 경로를 스크린샷 위에 시각화해 보여준다.</p>
           <p class="lab__stack">React · TypeScript · Vite · Express · Playwright · Tailwind CSS</p>
           <div class="actions"><a class="link" href="https://github.com/janie-0919/focus-flow-inspector" target="_blank" rel="noreferrer">GitHub 보기<span class="sr-only"> (Focus Flow Inspector, 새 창)</span> <span aria-hidden="true">↗</span></a></div>
         </li>
         <li class="lab lab--4">
-          <a class="lab__media" href="https://wedding-invitation-v.vercel.app/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="img/thumb/career/wedding/thum-1120.webp" width="579" height="747" alt="" decoding="async" loading="lazy"></a>
+          <a class="lab__media" href="https://wedding-invitation-v.vercel.app/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="img/thumb/career/wedding/thum-1120.webp" width="1120" height="649" alt="" decoding="async" loading="lazy"></a>
           <h3 class="lab__title">청첩장 웹사이트</h3>
-          <p class="lab__meta">2025.07 — 2025.08<span>디자인 · 개발 · 배포</span></p>
-          <p class="lab__desc">디자인부터 개발·배포까지 혼자 진행한 개인 프로젝트.<br /> React 19 + React Router 기반으로 구축하고, GSAP SplitText·ScrollTrigger와 AOS로 인터랙션을 구현했다.</p>
-          <p class="lab__stack">React · SCSS · JS</p>
+          <p class="lab__meta">2025.07 — 2025.08<span>GSAP 스크롤 인터랙션 · RSVP 관리</span></p>
+          <p class="lab__desc">디자인부터 개발·배포까지 혼자 진행한 청첩장 웹사이트.<br /> React 19와 React Router로 구축하고, GSAP SplitText·ScrollTrigger와 AOS로 스크롤 인터랙션을 구현했다. Supabase로 참석 의사 접수·수정과 갤러리 이미지를 처리하고, 참석 현황을 확인하는 관리자 페이지를 만들었다. 카카오 지도·공유 API와 GA 이벤트 추적도 적용했다.</p>
+          <p class="lab__stack">React · Supabase · SCSS · JS</p>
           <div class="actions"><a class="link" href="https://wedding-invitation-v.vercel.app/" target="_blank" rel="noreferrer">사이트 방문<span class="sr-only"> (청첩장 웹사이트, 새 창)</span> <span aria-hidden="true">↗</span></a></div>
         </li>
       </ul>
@@ -243,7 +243,6 @@
       </div>
       <div class="all-log">
         <div class="all-log__bar">
-          <p class="all-log__count">전체 작업 이력 55건</p>
           <nav aria-label="연도 바로가기"><ul><li><a href="#y2026">2026</a></li><li><a href="#y2025">2025</a></li><li><a href="#y2024">2024</a></li><li><a href="#y2023">2023</a></li><li><a href="#y2022">2022</a></li><li><a href="#y2021">2021</a></li><li><a href="#y2019">2019-2020</a></li></ul></nav>
           <button type="button" class="all-log__toggle" aria-pressed="false" hidden>전체 펼치기</button>
         </div>
@@ -445,9 +444,9 @@
               <div class="log__body">
                 <h4 class="log__title">청첩장 웹사이트</h4>
                 <p class="log__meta">2025.07 — 2025.08 / 기여도 100%</p>
-                <p class="log__stack">React · SCSS · JS</p>
+                <p class="log__stack">React · Supabase · SCSS · JS</p>
                 <div class="log__desc">
-                  <p id="log-desc-15">디자인부터 개발·배포까지 혼자 진행한 개인 프로젝트. React 19 + React Router 기반으로 구축하고, GSAP SplitText·ScrollTrigger와 AOS로 인터랙션을 구현했다. 갤러리는 LightGallery, 지도·공유는 Kakao Maps·Link SDK를 사용했으며, Supabase(PostgreSQL + Storage)로 RSVP 데이터를 관리하고 Vercel로 배포했다. Google Analytics 4로 방문자 분석도 연동했다.</p>
+                  <p id="log-desc-15">디자인부터 개발·배포까지 혼자 진행한 모바일 청첩장 프로젝트.<br /> React 19와 React Router로 구축하고, GSAP SplitText·ScrollTrigger와 AOS로 스크롤 인터랙션을 구현했다.<br /> Supabase로 참석 의사 접수·수정과 갤러리 이미지를 처리하고, 참석 현황을 확인하는 관리자 페이지를 만들었다. 카카오 지도·공유 API와 GA 이벤트 추적도 적용했다.</p>
                   <button type="button" class="log__toggle" aria-expanded="false" aria-controls="log-desc-15" hidden><span data-label>더보기</span><span class="sr-only"> (청첩장 웹사이트)</span></button>
                 </div>
                 <div class="actions"><a class="link" href="https://wedding-invitation-v.vercel.app/" target="_blank" rel="noreferrer">사이트 방문<span class="sr-only"> (청첩장 웹사이트, 새 창)</span> ↗</a></div>

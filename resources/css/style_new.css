@@ -42,7 +42,7 @@
   --pink: #fc508a;
   --dark: #170f1e;
   --dark-soft: #e4dbea;
-  --dark-mute: #bcaec7;
+  --dark-mute: #cfc3d9;
   --rule: rgba(28, 18, 35, .18);
   --f-display: "AntonNew", "PretendardNew", sans-serif;
   --f-body: "PretendardNew", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -669,15 +669,16 @@ main:focus {
 .figures {
   grid-column: 1/-1;
   display: grid;
-  grid-template-columns: auto auto auto;
-  justify-content: space-between;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: var(--gap);
+  text-align: center;
   border-top: 2px solid var(--ink);
 }
 .figures div {
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
+  align-items: center;
   padding-top: 12px;
 }
 .figures dt {
@@ -755,8 +756,10 @@ main:focus {
   color: var(--violet);
 }
 .skillrow > p {
-  max-width: 44em;
-  color: var(--ink-soft);
+  max-width: 38em;
+  font-size: clamp(var(--t-body), 0.9rem + 0.45vw, 1.25rem);
+  line-height: 1.75;
+  color: var(--ink);
 }
 
 .works {
@@ -861,7 +864,7 @@ main:focus {
   margin-top: 6px;
   font-family: var(--f-mono);
   font-size: var(--t-small);
-  color: var(--ink-mute);
+  color: var(--ink-soft);
 }
 
 .work__desc {
@@ -878,7 +881,7 @@ main:focus {
 .work__stack span {
   display: block;
   font-weight: 400;
-  color: var(--ink-mute);
+  color: var(--ink-soft);
 }
 
 .labs {
@@ -921,9 +924,9 @@ main:focus {
 }
 
 .lab--4 {
-  grid-column: 3/11;
+  grid-column: 3/-1;
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   column-gap: var(--gap);
   grid-template-rows: repeat(5, auto) 1fr;
 }
@@ -1040,12 +1043,9 @@ main:focus {
   color: var(--white);
 }
 
-.all-log__count {
-  font-weight: 700;
-}
-
 .all-log__toggle {
   min-height: 40px;
+  margin-left: auto;
   padding: 4px 18px;
   border: 1px solid var(--ink);
   background: transparent;
@@ -1121,8 +1121,8 @@ main:focus {
   grid-column: 2;
   grid-row: 1;
   font-family: var(--f-mono);
-  font-size: 0.875rem;
-  color: var(--ink-mute);
+  font-size: var(--t-small);
+  color: var(--ink-soft);
   text-align: right;
 }
 .log__stack {
@@ -1155,7 +1155,7 @@ main:focus {
   border: 0;
   background: none;
   color: var(--ink-soft);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 .log__toggle::after {
@@ -1445,10 +1445,6 @@ main:focus {
   }
   .labs__intro .word {
     display: block;
-  }
-  .lab--4 .lab__media {
-    width: 80%;
-    margin-inline: auto;
   }
   .log {
     grid-template-columns: 80px minmax(0, 1fr);
