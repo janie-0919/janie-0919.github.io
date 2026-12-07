@@ -47,8 +47,7 @@
   --f-display: "AntonNew", "PretendardNew", sans-serif;
   --f-body: "PretendardNew", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --f-mono: "DMMonoNew", "PretendardNew", ui-monospace, monospace;
-  --t-xl: clamp(3.75rem, 1rem + 11vw, 11rem);
-  --t-l: clamp(3.25rem, 1.8rem + 5.5vw, 7rem);
+  --t-l: clamp(3rem, 1.8rem + 3.6vw, 6rem);
   --t-figure: clamp(4rem, 2rem + 7vw, 8.5rem);
   --t-statement: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
   --t-heading: clamp(1.3125rem, 1.15rem + .6vw, 1.75rem);
@@ -301,9 +300,6 @@ main:focus {
   margin-right: 0.015em;
   overflow: visible;
   fill: var(--violet);
-}
-.title--xl {
-  font-size: var(--t-xl);
 }
 
 [data-theme=dark] .title .initial {
@@ -720,11 +716,12 @@ main:focus {
   line-height: 1.3;
   text-transform: uppercase;
 }
-.toolbox dd[lang=ko] {
+.toolbox small {
   font-family: var(--f-body);
-  font-size: var(--t-heading);
-  font-weight: 700;
+  font-size: var(--t-small);
+  font-weight: 600;
   text-transform: none;
+  color: var(--ink-soft);
 }
 
 .expertise {
@@ -736,9 +733,9 @@ main:focus {
 
 .skillrow {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 9fr) minmax(0, 15fr);
   gap: 12px var(--gap);
-  align-items: start;
+  align-items: center;
   padding-block: clamp(24px, 3vw, 40px);
   border-top: 1px solid var(--ink);
 }
@@ -757,13 +754,8 @@ main:focus {
   color: var(--violet);
 }
 .skillrow > p {
+  max-width: 44em;
   color: var(--ink-soft);
-}
-
-.skillrow > .skillrow__proof {
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
-  text-align: right;
 }
 
 .works {
@@ -774,7 +766,7 @@ main:focus {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 16px var(--gap);
   margin-bottom: clamp(40px, 5vw, 80px);
 }
@@ -792,30 +784,24 @@ main:focus {
   align-items: start;
 }
 
-.work--1 {
-  grid-column: 1/9;
-  grid-row: span 2;
+.work--1, .work--5 {
+  grid-column: 1/8;
 }
 
-.work--2, .work--3 {
-  grid-column: 9/-1;
+.work--2, .work--6 {
+  grid-column: 8/-1;
 }
 
-.work--4 {
+.work--3 {
   grid-column: 1/6;
 }
 
-.work--5 {
-  grid-column: 7/-1;
-  margin-top: clamp(0px, 8vw, 128px);
+.work--4 {
+  grid-column: 6/-1;
 }
 
-.work--6 {
-  grid-column: 2/12;
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
-  gap: var(--gap);
-  align-items: end;
+.work--2, .work--4, .work--6 {
+  margin-top: clamp(0px, 6vw, 96px);
 }
 
 .work__media {
@@ -838,16 +824,8 @@ main:focus {
   transform: scale(1.045);
 }
 
-.work--1 .work__media img {
-  aspect-ratio: 8/7;
-}
-
-.work--4 .work__media img {
-  aspect-ratio: 1;
-}
-
-.work--6 .work__media img {
-  aspect-ratio: 16/9;
+.work--2 .work__media img, .work--3 .work__media img {
+  aspect-ratio: 4/3;
 }
 
 .work__reveal {
@@ -871,16 +849,8 @@ main:focus {
   margin-top: 20px;
 }
 
-.work--6 .work__info {
-  margin-top: 0;
-}
-
 .work__title {
   font-size: var(--t-heading);
-}
-
-.work--1 .work__title {
-  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
 }
 
 .work__meta {
@@ -932,7 +902,6 @@ main:focus {
   display: block;
 }
 .labs__intro p {
-  max-width: 18em;
   margin-top: 24px;
   color: var(--dark-mute);
 }
@@ -955,7 +924,7 @@ main:focus {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
   column-gap: var(--gap);
-  grid-template-rows: repeat(4, auto) 1fr;
+  grid-template-rows: repeat(5, auto) 1fr;
 }
 
 .lab__media {
@@ -966,7 +935,7 @@ main:focus {
   width: 100%;
   transition: transform var(--dur-l) var(--ease);
 }
-.lab__media:hover img {
+.lab__media[href]:hover img {
   transform: scale(1.04);
 }
 
@@ -1006,7 +975,6 @@ main:focus {
 }
 
 .lab__desc {
-  max-width: 42em;
   margin-top: 14px;
   color: var(--dark-soft);
 }
@@ -1166,7 +1134,7 @@ main:focus {
   margin-top: 8px;
 }
 .log__desc p {
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 .log__desc p.is-clamped {
   display: -webkit-box;
@@ -1178,7 +1146,30 @@ main:focus {
   display: none;
 }
 .log__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.log__toggle::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.log__toggle[aria-expanded=true]::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+.log__toggle:hover {
+  color: var(--violet);
 }
 
 .contact {
@@ -1324,23 +1315,12 @@ main:focus {
   .skillrow {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .skillrow > .skillrow__proof {
-    grid-column: 2;
-    text-align: left;
-  }
-  .work--1 {
-    grid-column: 1/-1;
-    grid-row: auto;
-  }
-  .work--2, .work--4 {
+  .work--1, .work--3, .work--5 {
     grid-column: 1/7;
   }
-  .work--3, .work--5 {
+  .work--2, .work--4, .work--6 {
     grid-column: 7/-1;
     margin-top: clamp(32px, 6vw, 72px);
-  }
-  .work--6 {
-    grid-column: 1/-1;
   }
   .labs__intro, .lab--1, .lab--4 {
     grid-column: 1/-1;
@@ -1420,14 +1400,11 @@ main:focus {
   .hero__grid i:nth-child(3) {
     display: none;
   }
-  .about__art, .about__head {
-    grid-column: 1/-1;
-  }
   .about__art {
-    grid-row: 2;
-    width: 78%;
-    justify-self: end;
-    margin-right: calc(var(--gutter) * -1);
+    display: none;
+  }
+  .about__head {
+    grid-column: 1/-1;
   }
   .figures {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1445,11 +1422,12 @@ main:focus {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
   }
+  .toolbox small {
+    display: block;
+    font-size: 0.875rem;
+  }
   .skillrow {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .skillrow > .skillrow__proof {
-    grid-column: 1;
   }
   .works__grid, .labs__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1458,19 +1436,10 @@ main:focus {
     grid-column: 1/-1;
     margin-top: 0;
   }
-  .works__grid > .work--6, .labs__grid > .lab--4 {
+  .labs__grid > .lab--4 {
     display: block;
   }
-  .work__media {
-    width: calc(100% + var(--gutter));
-  }
-  .work:nth-child(even) .work__media {
-    margin-left: calc(var(--gutter) * -1);
-  }
-  .work--1 .work__media img {
-    aspect-ratio: 4/4.2;
-  }
-  .work--6 .work__info, .lab--4 .lab__title {
+  .lab--4 .lab__title {
     margin-top: 20px;
   }
   .labs__intro .word {
@@ -1478,21 +1447,40 @@ main:focus {
   }
   .lab--4 .lab__media {
     width: 80%;
+    margin-inline: auto;
   }
   .log {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 0 12px;
   }
   .log__thumb {
-    width: 100%;
+    grid-column: 1;
+    grid-row: 1/span 3;
+    width: 80px;
+    margin-top: 4px;
+  }
+  .log__thumb--text {
+    font-size: 0.75rem;
   }
   .log__body {
-    grid-template-columns: minmax(0, 1fr);
+    display: contents;
+  }
+  .log__body > * {
+    grid-column: 1/-1;
+  }
+  .log__body > .log__title {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1.0625rem;
   }
   .log__body > .log__meta {
-    grid-column: 1;
-    grid-row: auto;
+    grid-column: 2;
+    grid-row: 2;
     text-align: left;
+  }
+  .log__body > .log__stack {
+    grid-column: 2;
+    grid-row: 3;
   }
 }
 @media (max-height: 620px) and (min-width: 681px) {
@@ -1556,8 +1544,22 @@ main:focus {
   .menu[open] nav li:nth-child(5) {
     animation-delay: 0.25s;
   }
-  [data-reveal=image].is-in .work__media {
-    animation: wipe 1s var(--ease) both;
+  [data-reveal=image].is-wait .work__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--white);
+    transform-origin: right;
+    pointer-events: none;
+    will-change: transform;
+  }
+  [data-reveal=image].is-wait.is-in .work__media::after {
+    transform: scaleX(0);
+    transition: transform 0.8s var(--ease);
+    will-change: auto;
+  }
+  [data-reveal=geo].is-wait:not(.is-in) .geo > :not(.geo__grid) {
+    opacity: 0;
   }
   [data-reveal=geo].is-in .geo__bar {
     animation: from-left 0.8s var(--ease) both;
@@ -1619,14 +1621,6 @@ main:focus {
   from {
     transform: translateY(40px);
     opacity: 0;
-  }
-}
-@keyframes wipe {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
   }
 }
 @keyframes from-left {

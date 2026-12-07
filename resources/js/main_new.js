@@ -215,11 +215,26 @@
     window.addEventListener('resize', schedule);
     onScroll();
 
-    /* ── 화면에 들어올 때 한 번만 재생 (내용은 처음부터 보이는 상태) ── */
+    /* ── 화면에 들어올 때 한 번만 재생 ──
+       아직 화면 아래에 있는 요소만 미리 가려 두어, 보이던 것이 사라졌다 나타나지 않게 한다.
+       작업 이미지 효과는 모바일에서 쓰지 않는다. */
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const small = matchMedia('(max-width: 680px)').matches;
     const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        reveal.unobserve(entry.target);
+        const el = entry.target;
+        reveal.unobserve(el);
+        const image = el.querySelector('img');
+        const play = () => requestAnimationFrame(() => el.classList.add('is-in'));
+        if (!image) { play(); return; }
+        /* 이미지 해석이 끝난 뒤에 움직여야 끊기지 않는다 */
+        image.loading = 'eager';
+        image.decode().then(play, play);
     }), { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('[data-reveal]').forEach((el) => reveal.observe(el));
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+        if (calm || (small && el.dataset.reveal === 'image')) return;
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        el.classList.add('is-wait');
+        reveal.observe(el);
+    });
 })();
