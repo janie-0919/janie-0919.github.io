@@ -260,7 +260,7 @@
         if (!mainImg) return;
 
         const extra = (thumb.dataset.images || '').split(',').filter(Boolean);
-        const imgs  = [{ src: mainImg.src, alt: mainImg.alt }]
+        const imgs  = [{ src: mainImg.dataset.full || mainImg.src, alt: mainImg.alt }]
             .concat(extra.map(s => ({ src: s.trim(), alt: '' })));
 
         thumb.addEventListener('click', () => open(imgs, 0));
@@ -470,7 +470,7 @@
     if (window.gsap && window.ScrollTrigger && !reduceMotion) {
         gsap.utils.toArray('.career-contrib-fill').forEach(fill => {
             gsap.from(fill, {
-                width: 0,
+                scaleX: 0,
                 duration: 0.9,
                 ease: 'power3.out',
                 scrollTrigger: {

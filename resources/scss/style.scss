@@ -53,7 +53,6 @@ body::after {
   opacity: 0.18;
   background-image: radial-gradient(circle at 30% 30%, var(--lime) 0 1px, transparent 1px);
   background-size: 10px 10px;
-  mix-blend-mode: multiply;
 }
 
 main {
@@ -109,8 +108,7 @@ a {
   gap: 15px;
   padding: 10px clamp(15px, 4vw, 48px);
   border-bottom: var(--line);
-  background: rgba(255, 253, 246, 0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 253, 246, 0.97);
 }
 
 .brand {
@@ -1227,6 +1225,7 @@ a {
 
 .career-contrib-fill {
   display: block;
+  transform-origin: left center;
   height: 100%;
   border-radius: 999px;
   background: var(--yellow);
@@ -1514,7 +1513,6 @@ a {
   inset: 0;
   z-index: 1000;
   background: rgba(23, 19, 15, 0.88);
-  backdrop-filter: blur(8px);
   align-items: center;
   justify-content: center;
 }
@@ -1624,11 +1622,10 @@ a {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 2rem;
   padding: 0.35rem 0.7rem;
-  backdrop-filter: blur(6px);
   z-index: 10;
 }
 
@@ -1675,7 +1672,6 @@ a {
   inset: 0;
   z-index: 1000;
   background: rgba(23, 19, 15, 0.88);
-  backdrop-filter: blur(8px);
   align-items: center;
   justify-content: center;
   padding: 2.4rem 1rem;
